@@ -55,7 +55,7 @@ case "$device_model" in
 	"Lenovo Yoga Slim 7x")
 		device_path="x1e80100/LENOVO/83ED"
 		;;
-	"Microsoft Surface Laptop 7 (13.8 inch)")
+	"Microsoft Surface Laptop 7 (13.8 inch)"|"Microsoft Surface Laptop 7 (15 inch)")
 		device_path="x1e80100/microsoft/Romulus"
 		;;
 	"Samsung Galaxy Book4 Edge")

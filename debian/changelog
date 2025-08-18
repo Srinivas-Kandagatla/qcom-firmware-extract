@@ -1,3 +1,9 @@
+qcom-firmware-extract (15) unstable; urgency=medium
+
+  * Add Microsoft Surface Laptop 7 15inch
+
+ -- Tobias Heider <me@tobhe.de>  Mon, 18 Aug 2025 22:33:25 +0200
+
 qcom-firmware-extract (14) unstable; urgency=medium
 
   [ Tobias Heider ]
