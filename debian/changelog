@@ -1,3 +1,10 @@
+qcom-firmware-extract (16) unstable; urgency=medium
+
+  * Bump Standards-Version to 4.7.2 (no changes)
+  * Add basic manpage
+
+ -- Christopher Obbard <obbardc@debian.org>  Sun, 24 Aug 2025 21:26:26 +0100
+
 qcom-firmware-extract (15) unstable; urgency=medium
 
   * Add Microsoft Surface Laptop 7 15inch
