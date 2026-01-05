@@ -1,0 +1,45 @@
+---
+include:
+  - https://salsa.debian.org/salsa-ci-team/pipeline/raw/master/recipes/debian.yml
+
+# Disable the build jobs on all archs but arm64.
+variables:
+  SALSA_CI_DISABLE_BUILD_PACKAGE_I386: 1
+
+build:
+  image: ${SALSA_CI_IMAGES}/arm64v8/base:${RELEASE}
+  variables:
+    BUILD_ARCH: 'arm64'
+  tags:
+    - arm64
+
+autopkgtest:
+#  image: ${SALSA_CI_IMAGES}/arm64v8/autopkgtest
+#  tags:
+#    - arm64
+  rules:
+    - when: never
+
+reprotest:
+  image: ${SALSA_CI_IMAGES}/arm64v8/reprotest:latest
+  tags:
+    - arm64
+
+piuparts:
+  image: ${SALSA_CI_IMAGES}/arm64v8/piuparts:latest
+  variables:
+    SALSA_CI_IMAGES_BASE: ${SALSA_CI_IMAGES}/arm64v8/base:${RELEASE}
+  tags:
+    - arm64
+
+blhc:
+  image: ${SALSA_CI_IMAGES}/arm64v8/blhc:latest
+  tags:
+    - arm64
+
+test-build-any:
+  image: ${SALSA_CI_IMAGES}/arm64v8/base:${RELEASE}
+  variables:
+    BUILD_ARCH: 'arm64'
+  tags:
+    - arm64
