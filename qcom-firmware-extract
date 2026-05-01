@@ -58,6 +58,9 @@ case "$device_model" in
 	"Microsoft Surface Laptop 7 (13.8 inch)"|"Microsoft Surface Laptop 7 (15 inch)")
 		device_path="x1e80100/microsoft/Romulus"
 		;;
+	"Microsoft Surface Pro 11th Edition (LCD)"|"Microsoft Surface Pro 11th Edition (OLED)")
+		device_path="qcom/x1e80100/microsoft/Denali"
+		;;
 	"Samsung Galaxy Book4 Edge")
 		device_path="x1e80100/SAMSUNG/galaxy-book4-edge"
 		;;
@@ -120,7 +123,7 @@ pkgname="qcom-x1e-firmware-extracted-${device_canonical}_${pkgver}_arm64"
 pkgpath="${tmpdir}/${pkgname}"
 mkdir -p "${pkgpath}"
 mkdir -p "${pkgpath}/DEBIAN"
-mkdir -p "${pkgpath}/lib/firmware/updates/qcom/${device_path}"
+mkdir -p "${pkgpath}/usr/lib/firmware/updates/qcom/${device_path}"
 cat <<EOF> "${pkgpath}/DEBIAN/control"
 Package: qcom-x1e-firmware-extracted-${device_canonical}
 Version: ${pkgver}
@@ -153,10 +156,10 @@ for f_path in ${fw_files}; do
 	echo -e "\t${f_path}"
 	fw_path="$(find "${search_path}" -name "${f_path}" -exec ls -t {} + | head -n1)"
 	if [ -e "${fw_path}" ] ; then
-		cp "${fw_path}" "${pkgpath}/lib/firmware/updates/qcom/${device_path}/"
+		cp "${fw_path}" "${pkgpath}/usr/lib/firmware/updates/qcom/${device_path}/"
 	fi
 done
-chmod 0644 "${pkgpath}/lib/firmware/updates/qcom/${device_path}"/*
+chmod 0644 "${pkgpath}/usr/lib/firmware/updates/qcom/${device_path}"/*
 
 echo "Building package ${pkgname}..."
 
