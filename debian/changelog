@@ -1,3 +1,10 @@
+qcom-firmware-extract (19) unstable; urgency=medium
+
+  [ Marek 'seqre' Grzelak ]
+  * feat: add support for Acer Swift Go 14 AI (SFG14-01)
+
+ -- Christopher Obbard <obbardc@debian.org>  Thu, 07 May 2026 23:07:09 +0100
+
 qcom-firmware-extract (18) unstable; urgency=medium
 
   [ Tobias Heider ]
