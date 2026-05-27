@@ -52,7 +52,10 @@ case "$device_model" in
 	"HP Omnibook X 14")
 		device_path="x1e80100/hp/omnibook-x14"
 		;;
-	"Lenovo ThinkPad T14s Gen 6")
+	"Lenovo ThinkPad T14s Gen 6 (OLED)")
+		device_path="x1e80100/LENOVO/21N1"
+		;;
+	"Lenovo ThinkPad T14s Gen 6 (LCD)")
 		device_path="x1e80100/LENOVO/21N1"
 		;;
 	"Lenovo Yoga Slim 7x")
