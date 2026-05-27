@@ -204,6 +204,7 @@ fastrpc_shell_unsigned_3
 libc++abi.so.1
 libc++.so.1
 libsysmondomain_skel.so
+libsysmonhvxthrottle_skel.so
 libsysmon_skel.so
 libsysmonquery_skel.so"
 
