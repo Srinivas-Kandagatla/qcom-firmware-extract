@@ -45,15 +45,15 @@ case "$device_model" in
 		;;
 	"Dell Latitude 7455")
 		device_path="x1e80100/dell/latitude-7455"
-		yaml_path="hexagon-dsp-binaries-x1e80100/dell/latitude-7455.yaml"
+		yaml_path="hexagon-dsp-binaries-dell-latitude-7455.yaml"
 		;;
 	"Dell XPS 13 9345")
 		device_path="x1e80100/dell/xps13-9345"
-		yaml_path="hexagon-dsp-binaries-x1e80100/dell/xps13-9345.yaml"
+		yaml_path="hexagon-dsp-binaries-dell-xps13-9345.yaml"
 		;;
 	"HP EliteBook 6 G1q"*)
 		device_path="x1p42100/hp/elitebook-6-g1q"
-		yaml_path="hexagon-dsp-binaries-x1p42100/hp/elitebook-6-g1q.yaml"
+		yaml_path="hexagon-dsp-binaries-hp-elitebook-6-g1q.yaml"
 		;;
 	"HP EliteBook Ultra G1q")
 		device_path="x1e80100/hp/elitebook-ultra-g1q"
@@ -73,7 +73,7 @@ case "$device_model" in
 		;;
 	"Lenovo Yoga Slim 7x")
 		device_path="x1e80100/LENOVO/83ED"
-		yaml_path="hexagon-dsp-binaries-x1e80100/LENOVO/83ED.yaml"
+		yaml_path="hexagon-dsp-binaries-LENOVO-83ED.yaml"
 		;;
 	"Microsoft Surface Laptop 7 (13.8 inch)"|"Microsoft Surface Laptop 7 (15 inch)")
 		device_path="x1e80100/microsoft/Romulus"
@@ -149,7 +149,7 @@ mkdir -p "${pkgpath}/DEBIAN"
 mkdir -p "${pkgpath}/usr/lib/firmware/updates/qcom/${device_path}"
 mkdir -p "${pkgpath}/usr/share/qcom/conf.d"
 
-#Create Yaml file for this device.
+# Create Yaml file for this device.
 cat > "${pkgpath}/usr/share/qcom/conf.d/$yaml_path" <<EOF
 # SPDX-License-Identifier: MIT
 # Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
@@ -208,7 +208,7 @@ libsysmonhvxthrottle_skel.so
 libsysmon_skel.so
 libsysmonquery_skel.so"
 
-echo "Extracting Heaxgon Skel files from $search_path"
+echo "Extracting Hexagon Skel files from $search_path"
 for f_path in ${cdsp_skel_files}; do
 	echo -e "\t${f_path}"
 	fw_path="$(find "${search_path}" -name "${f_path}" -exec ls -t {} + | head -n1)"
